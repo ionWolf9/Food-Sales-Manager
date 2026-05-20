@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+agroManager/renderer/node_modules/
+
+# Build outputs
+dist/
+agroManager/renderer/dist/
+
+# Βάση δεδομένων & προσωπικά δεδομένα
+*.db
+*.db-shm
+*.db-wal
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment
+.env
+.env.local
