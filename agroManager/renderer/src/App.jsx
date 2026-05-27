@@ -18,24 +18,24 @@ const SCREENS = {
 }
 
 export default function App() {
-  const [history, setHistory] = useState(['login'])
+  const [history, setHistory] = useState([{ screen: 'login', params: {} }])
   const current = history[history.length - 1]
 
-  const navigate = useCallback((to) => {
+  const navigate = useCallback((to, params = {}) => {
     if (to === -1) {
       setHistory(prev => prev.length > 1 ? prev.slice(0, -1) : prev)
     } else if (to === 'dashboard') {
-      setHistory(['dashboard'])
+      setHistory([{ screen: 'dashboard', params: {} }])
     } else {
-      setHistory(prev => [...prev, to])
+      setHistory(prev => [...prev, { screen: to, params }])
     }
   }, [])
 
-  const Screen = SCREENS[current] || Dashboard
+  const Screen = SCREENS[current.screen] || Dashboard
 
   return (
     <div style={{ height: '100vh', overflow: 'hidden' }}>
-      <Screen navigate={navigate} />
+      <Screen navigate={navigate} initialParams={current.params} />
     </div>
   )
 }

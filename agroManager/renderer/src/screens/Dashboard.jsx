@@ -195,7 +195,7 @@ export default function Dashboard({ navigate }) {
             ) : urgentOrders.map(o => {
               const urgency = getShipUrgency(o.ship_date)
               return (
-                <div key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: '0.5px solid #f5f5f5' }}>
+                <div key={o.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: '0.5px solid #f5f5f5' }} onClick={() => navigate('orders', { orderId: o.id })}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: (urgency === 'week' || urgency === 'overdue') ? '#D85A30' : '#EF9F27', flexShrink: 0 }}/>
                   <div style={{ flex: 1, fontSize: 12 }}>
                     <div style={{ color: '#1a1a1a' }}>{o.client_name} · {o.items_summary || '—'}</div>
@@ -223,7 +223,7 @@ export default function Dashboard({ navigate }) {
               const diff = (d - today) / 86400000
               const isWeek = diff <= 7
               return (
-                <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: '0.5px solid #f5f5f5' }}>
+                <div key={p.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '6px 0', borderBottom: '0.5px solid #f5f5f5' }} onClick={() => navigate('products', { productId: p.product_id })}>
                   <div style={{ width: 8, height: 8, borderRadius: '50%', background: isWeek ? '#D85A30' : '#EF9F27', flexShrink: 0 }}/>
                   <EntityImage photoPath={p.photo_path} size={24} color="#EEEDFE" stroke="#534AB7" />
                   <div style={{ flex: 1, fontSize: 12 }}>

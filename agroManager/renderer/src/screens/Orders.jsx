@@ -222,13 +222,13 @@ function OrderDetail({ orderId, clients, products, onBack, onUpdate }) {
   
 }
 
-export default function Orders({ navigate }) {
+export default function Orders({ navigate, initialParams = {} }) {
   const [orders, setOrders] = useState([])
   const [clients, setClients] = useState([])
   const [products, setProducts] = useState([])
   const [filter, setFilter] = useState('all')
   const [showForm, setShowForm] = useState(false)
-  const [selectedOrderId, setSelectedOrderId] = useState(null)
+  const [selectedOrderId, setSelectedOrderId] = useState(initialParams.orderId || null)
   const [form, setForm] = useState({
     client_id: '', order_date: '', ship_date: '', status: 'Εκκρεμής',
     notes: '', commission_pct: '', delivery_terms: 'Ex Works', invoice_number: ''

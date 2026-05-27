@@ -73,7 +73,7 @@ function PriceChart({ history }) {
   )
 }
 
-export default function Products({ navigate }) {
+export default function Products({ navigate, initialParams = {} }) {
   const [products, setProducts] = useState([])
   const [suppliers, setSuppliers] = useState([])
   const [selected, setSelected] = useState(null)
@@ -90,16 +90,22 @@ export default function Products({ navigate }) {
     price:'', unit:'kg', package_weight:'', photo_path:''
   })
 
-  useEffect(() => { load() }, [])
+  useEffect(() => {
+    load(initialParams.productId || null)
+  }, [])
 
-  async function load() {
+  async function load(targetId = null) {
     const [prods, sups] = await Promise.all([
       window.api.getProducts(),
       window.api.getSuppliers()
     ])
     setProducts(prods)
     setSuppliers(sups)
-    if (prods.length > 0) selectProduct(prods[0])
+    if (prods.length > 0) {
+      // Αν έχουμε συγκεκριμένο ID, επέλεξέ το — αλλιώς το πρώτο
+      const target = targetId ? prods.find(p => p.id === targetId) : prods[0]
+      if (target) selectProduct(target)
+    }
   }
 
   async function selectProduct(p) {
